@@ -27,21 +27,20 @@ public class LoginController {
 	@FXML
 	Button GoSignupBtn;
 	@FXML
-	public void iniciarSesion(ActionEvent event) {
+	public Usuario iniciarSesion(ActionEvent event) {
 	    String nombre   = txtNombre.getText().trim();;
 	    String password = txtContrasenya.getText().trim();
 
-		System.out.println("Nombre: '" + nombre + "'");
-		System.out.println("Password: '" + password + "'");
+		
 
 	    if (nombre.isEmpty() || password.isEmpty()) {
 	        mostrarAlerta("Por favor rellena todos los campos");
-	        return;
+	        return null;
 	    }
 
 	    DBConnection dbc = new DBConnection();
 	    boolean valido = dbc.verificarLogin(nombre, password);
-
+	    
 	    if (valido) {
 	        
 	        try {
@@ -55,6 +54,7 @@ public class LoginController {
 	    } else {
 	        mostrarAlerta("Nombre o contraseña incorrectos");
 	    }
+		return null;
 	}
 
 	private void mostrarAlerta(String mensaje) {

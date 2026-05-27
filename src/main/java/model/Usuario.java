@@ -9,6 +9,12 @@ public class Usuario {
 	
 	
 	
+	public Usuario() {
+		super();
+	}
+
+
+
 	public Usuario(String nombre, String password) {
 		super();
 		this.nombre = nombre;
@@ -76,6 +82,15 @@ public class Usuario {
 	public void setSalario(Double salario) {
 		this.salario = salario;
 	}
+
+
+
+	@Override
+	public String toString() {
+		return "Usuario [nombre=" + nombre + ", password=" + password + ", id=" + id + ", cargo=" + cargo + ", salario="
+				+ salario + "]";
+	}
+	
 	
 	
 }

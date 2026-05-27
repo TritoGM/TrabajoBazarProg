@@ -24,11 +24,20 @@ public class DBConnection {
 	            stmt.setString(2, password);
 
 	            ResultSet rs = stmt.executeQuery();
-	            return rs.next();
+	            if(rs.next()) {
+	            	Usuario u = new Usuario();
+	            	u.setId(rs.getInt("id"));
+	            	u.setCargo(rs.getString("cargo"));
+	            	
+	            	UsuarioActual.setUser(u);
+	            	return true;
+	            }
+	            return false;
 
 	        } catch (SQLException e) {
 	            e.printStackTrace();
 	            return false;
 	        }
 	    }
+	    
 }
